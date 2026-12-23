@@ -1,0 +1,106 @@
+﻿@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --color-forest: #144d2e;
+  --color-forest-dark: #0e3a22;
+  --color-forest-light: #1e6b40;
+  --color-leaf: #2e9b5a;
+  --color-lime: #b7e06a;
+  --color-cream: #faf9f5;
+  --color-sand: #f2f0e9;
+  --color-ink: #1a1f1c;
+  --color-muted: #5f6d65;
+  --color-line: #e4e7e2;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: #d7f0c2;
+  color: #0e3a22;
+}
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-leaf);
+}
+
+.section-label::before {
+  content: "";
+  width: 1.75rem;
+  height: 2px;
+  background: var(--color-leaf);
+  border-radius: 2px;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes blob {
+  0%, 100% { transform: translate(0,0) scale(1); }
+  33% { transform: translate(18px,-14px) scale(1.04); }
+  66% { transform: translate(-14px,10px) scale(0.97); }
+}
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+.animate-floaty { animation: floaty 6s ease-in-out infinite; }
+.animate-blob { animation: blob 10s ease-in-out infinite; }
+.animate-blob-slow { animation: blob 14s ease-in-out infinite reverse; }
+.text-shimmer {
+  background: linear-gradient(90deg, #b7e06a 0%, #e7f7b5 35%, #b7e06a 70%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 5s linear infinite;
+}
+.glass-card {
+  background: rgba(255,255,255,0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.hover-glow {
+  transition: transform 300ms ease, box-shadow 300ms ease, border-color 300ms ease;
+}
+.hover-glow:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(20, 77, 46, 0.10);
+}
