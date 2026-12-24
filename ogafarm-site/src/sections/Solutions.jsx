@@ -1,9 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
+import MarketMap from '../components/MarketMap.jsx'
+import SocialTiles from '../components/SocialTiles.jsx'
 import { SproutHeading, scrollToId } from '../motion.jsx'
 import { moreSolutions, solutions } from '../data.js'
 
 const tones = ['bg-forest text-white', 'bg-lime text-forest-dark', 'bg-maize text-forest-dark', 'bg-clay text-white']
+
+// A solution shows either a photo or one of the drawn pictures.
+function Picture({ solution, className = '' }) {
+  if (solution.visual === 'map') return <div className={`absolute inset-0 ${className}`}><MarketMap /></div>
+  if (solution.visual === 'social') return <div className={`absolute inset-0 ${className}`}><SocialTiles /></div>
+  return <img src={solution.image} alt={solution.alt || solution.audience} className={`absolute inset-0 h-full w-full object-cover ${className}`} />
+}
 
 export default function Solutions({ active, setActive }) {
   const tabs = useRef([])
@@ -43,7 +52,7 @@ export default function Solutions({ active, setActive }) {
               const Icon = s.icon
               return (
                 <button key={s.audience} ref={(el) => { tabs.current[i] = el }} type="button" role="tab" id={`solution-tab-${i}`} aria-selected={on} aria-controls="solution-panel" tabIndex={on ? 0 : -1}
-                  onClick={() => setActive(i)} onPointerEnter={() => { new Image().src = s.image }}
+                  onClick={() => setActive(i)} onPointerEnter={() => { if (s.image) new Image().src = s.image }}
                   className={`flex min-h-13 shrink-0 items-center gap-3 rounded-full px-5 py-2.5 text-left font-semibold leading-tight transition-colors duration-300 lg:flex-1 ${on ? 'bg-forest-dark text-white' : 'bg-mist text-ink hover:bg-lime/60 lg:bg-transparent'}`}>
                   <Icon className={`h-5 w-5 shrink-0 ${on ? 'text-maize' : 'text-leaf'}`} /> <span className="max-lg:whitespace-nowrap">{s.audience}</span>
                 </button>
@@ -52,9 +61,9 @@ export default function Solutions({ active, setActive }) {
           </div>
 
           <div role="tabpanel" id="solution-panel" aria-labelledby={`solution-tab-${active}`} className="flex flex-col overflow-hidden rounded-3xl bg-forest-dark text-white">
-            <div className="relative h-64 overflow-hidden sm:h-80">
-              <img src={solutions[previous].image} alt="" className="absolute inset-0 h-full w-full object-cover" />
-              <img key={active} src={current.image} alt={current.audience} className="wipe-up absolute inset-0 h-full w-full object-cover" />
+            <div className="relative h-72 overflow-hidden sm:h-96">
+              {previous !== active && <div inert className="absolute inset-0"><Picture solution={solutions[previous]} /></div>}
+              <Picture key={active} solution={current} className="wipe-up" />
             </div>
             <div className="flex flex-1 flex-col p-6 sm:p-9">
               <div key={active} className="swap lg:min-h-64">

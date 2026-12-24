@@ -22,7 +22,7 @@ export default function Hero({ openSolution }) {
   return (
     <section id="home" className="relative flex min-h-svh flex-col overflow-hidden bg-gradient-to-b from-[#cfe8dc] via-[#e8f3dc] to-[#fbeec2]">
       <FieldScene stage={active} driving={verb.word === 'Deliver.'} />
-      <div className="wrap relative w-full pb-[235px] pt-24 lg:pb-[340px] lg:pt-32">
+      <div className="wrap relative w-full pb-[285px] pt-24 lg:pb-[340px] lg:pt-32">
         <SproutHeading as="h1" className="font-display text-[clamp(3.6rem,8.3vw,8.2rem)] font-extrabold leading-[0.88] tracking-[-0.055em] text-forest-dark">
           Your Farm. Your Market.
         </SproutHeading>

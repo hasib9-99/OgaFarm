@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
 import FloatingButtons from './components/FloatingButtons.jsx'
+import AppDialog from './components/AppDialog.jsx'
 import Hero from './sections/Hero.jsx'
 import Ecosystem from './sections/Ecosystem.jsx'
 import About from './sections/About.jsx'
@@ -11,15 +12,21 @@ import Solutions from './sections/Solutions.jsx'
 import Consultants from './sections/Consultants.jsx'
 import Leadership from './sections/Leadership.jsx'
 import Partners from './sections/Partners.jsx'
+import Pricing from './sections/Pricing.jsx'
 import Join from './sections/Join.jsx'
 import Contact from './sections/Contact.jsx'
 import { scrollToId } from './motion.jsx'
+import { SHOW_PRICING } from './data.js'
+
+const showPricing = SHOW_PRICING || new URLSearchParams(window.location.search).get('preview') === 'pricing'
 
 export default function App() {
   // Shared so other sections can open a solution or preselect a role.
   const [solution, setSolution] = useState(0)
   const [role, setRole] = useState('Farmer')
   const openSolution = (i) => { setSolution(i); scrollToId('solutions') }
+  const [app, setApp] = useState(null) // { reason, role } while the app window is open
+  const getApp = (reason, r = 'Farmer') => setApp({ reason, role: r })
   const joinAs = (r) => { setRole(r); scrollToId('join') }
 
   return (
@@ -32,14 +39,16 @@ export default function App() {
         <Vision />
         <Problems openSolution={openSolution} />
         <Solutions active={solution} setActive={setSolution} />
-        <Consultants joinAs={joinAs} />
+        <Consultants getApp={getApp} />
         <Leadership />
         <Partners />
+        {showPricing && <Pricing getApp={getApp} />}
         <Join role={role} setRole={setRole} />
         <Contact />
       </main>
       <Footer joinAs={joinAs} />
       <FloatingButtons />
+      <AppDialog reason={app?.reason} onClose={() => setApp(null)} onEmail={() => joinAs(app.role)} />
     </>
   )
 }

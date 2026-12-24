@@ -97,21 +97,22 @@ export const solutions = [
     audience: 'Farm Workers and Agricultural Employment',
     title: 'Connecting Talent With Agricultural Opportunities.',
     text: 'Discover employment and recruit general and skilled farm workers, farm managers, supervisors, poultry and livestock attendants, equipment operators, crop production workers, harvesting and packaging personnel, drivers and other agricultural support professionals.',
-    image: 'https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://images.unsplash.com/photo-1746014929708-fcb859fd3185?auto=format&fit=crop&w=1200&q=80',
+    alt: 'Two farm workers harvesting leafy greens in a field',
   },
   {
     icon: MapPin,
     audience: 'Local Market Discovery',
     title: 'Discover Markets. Connect With Opportunities.',
     text: 'Farmers, buyers and communities can identify agricultural markets and commercial opportunities. Community members can contribute local market information to improve visibility.',
-    image: 'https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=1200&q=80',
+    visual: 'map',
   },
   {
     icon: Megaphone,
     audience: 'Digital Storefronts and Social Commerce',
     title: 'Your Agricultural Business. Beyond Your Location.',
-    text: 'Farmers and suppliers can showcase their businesses through shareable storefront and product links designed for WhatsApp, Facebook, Instagram, TikTok and X.',
-    image: 'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=1200&q=80',
+    text: 'Farmers and suppliers can showcase their businesses through shareable storefront and product links designed for WhatsApp, Facebook, Instagram, TikTok, X and YouTube.',
+    visual: 'social',
   },
 ]
 
@@ -235,10 +236,38 @@ export const joinDetails = [
   { icon: Handshake, text: 'Work with us to offer value to farmers, suppliers and their communities.' },
 ]
 
+// Logos are trimmed to the artwork and shown whole. logoBg is the background colour of the logo, so it fills the card.
 export const featuredPartners = [
-  { name: 'SwiftPort Express', logo: '/partners/swiftport-express.png', tag: 'Logistics partner', desc: 'Strategic logistics partner supporting access to domestic and international logistics, cargo transportation and shipping services for agricultural products and other eligible goods.' },
-  { name: 'De-young Comprehensive College', logo: '/partners/deyoung-comprehensive-college.png', tag: 'Education partner', desc: "Offering discounts to farmers' children as a partnership with OgaFarm, supporting the families behind our food systems." },
-  { name: 'Noli Kitchen', logo: '/partners/noli-kitchen.png', tag: 'Food partner', desc: 'A proud partner of OgaFarm, supporting the connection between quality agricultural produce and food businesses.' },
+  { name: 'SwiftPort Express', logo: '/partners/swiftport-express-trim.webp', logoBg: '#1c0702', tag: 'Logistics partner', desc: 'Strategic logistics partner supporting farmers with discounted rates, access to domestic and international logistics, cargo transportation and shipping services for agricultural products and other eligible goods.' },
+  { name: 'De-young Comprehensive College', logo: '/partners/deyoung-comprehensive-college-trim.webp', logoBg: '#000', tag: 'Education partner', desc: "Offering discounts to eligible farmers' children as a partnership with OgaFarm, supporting the families behind our food system." },
+  { name: 'Noli Kitchen', logo: '/partners/noli-kitchen-trim.webp', logoBg: '#000', tag: 'Food partner', desc: 'A proud partner of OgaFarm, supporting the connection between quality agricultural produce and food businesses.' },
+  { name: 'Luzingu', logo: '/partners/luzingu-trim.webp', logoBg: '#fbf7ee', tag: 'AI e-commerce partner', url: 'https://www.luzingu.app/', desc: 'Through OgaFarm’s proposed partnership with Luzingu, farmers and farm suppliers can access AI-powered tools to create online stores, build their brands, promote products and reach new customers. Eligible paid OgaFarm members could also enjoy exclusive discounts on Luzingu’s services.' },
+]
+
+// Leadership photos: save them in public/team/ and put the path here, for example '/team/uche.jpg'.
+// While the director's photo is empty, the OgaFarm emblem is shown instead.
+export const DIRECTOR_PHOTO = ''
+// A team member appears on the page once both name and photo are filled in. Add one line per person.
+// Preview the empty cards at http://localhost:5173/?preview=team
+export const team = [
+  { role: 'Director of Logistics', name: '', photo: '' },
+  { role: 'IT Engineer', name: '', photo: '' },
+  { role: 'Risk and Compliance', name: '', photo: '' },
+]
+
+export const PARTNERSHIP_EMAIL = 'Partnership@farmoga.com'
+export const MARKETING_EMAIL = 'Marketing@farmoga.com'
+
+// Paste the store links here when the app is published. While both are empty, the app window offers "Register my interest".
+export const APP_LINKS = { android: '', ios: '' }
+
+// Subscription plans stay hidden until the details are confirmed. Set to true to publish them.
+// Preview them any time at http://localhost:5173/?preview=pricing
+export const SHOW_PRICING = false
+export const plans = [
+  { name: 'Monthly', months: 1, price: 5000, period: 'every month', note: '60-day introductory trial', tone: 'bg-white', button: 'btn-dark' },
+  { name: 'Half-yearly', months: 6, price: 25000, period: 'every six months', tone: 'bg-lime text-forest-dark', button: 'btn-dark' },
+  { name: 'Annual', months: 12, price: 40000, period: 'every twelve months', tone: 'bg-forest-dark text-white', button: 'btn-maize' },
 ]
 
 export const WHATSAPP = 'https://wa.me/2348103589159'

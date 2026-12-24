@@ -1,5 +1,5 @@
 import { SproutHeading } from '../motion.jsx'
-import { joinDetails, registrationOptions } from '../data.js'
+import { PARTNERSHIP_EMAIL, joinDetails, registrationOptions } from '../data.js'
 
 const article = (role) => (/^[AEIOU]/.test(role) ? 'an' : 'a')
 
@@ -7,7 +7,8 @@ export default function Join({ role, setRole }) {
   const i = registrationOptions.indexOf(role)
   const Detail = joinDetails[i].icon
   const as = `${article(role)} ${role}`
-  const mail = `mailto:info@farmoga.com?subject=${encodeURIComponent(`Registration of Interest: ${role}`)}&body=${encodeURIComponent(`Hello OgaFarm team,\n\nI would like to register my interest as ${as}.\n\nFull name:\nPhone number:\nLocation:\n\nThank you.`)}`
+  const mailbox = role === 'Strategic Partner' ? PARTNERSHIP_EMAIL : 'info@farmoga.com'
+  const mail = `mailto:${mailbox}?subject=${encodeURIComponent(`Registration of Interest: ${role}`)}&body=${encodeURIComponent(`Hello OgaFarm team,\n\nI would like to register my interest as ${as}.\n\nFull name:\nPhone number:\nLocation:\n\nThank you.`)}`
 
   return (
     <section id="join" className="bg-lime py-20 text-forest-dark lg:py-28">
@@ -37,7 +38,7 @@ export default function Join({ role, setRole }) {
               <p className="mt-4 text-lg leading-relaxed text-white/85 lg:min-h-24">{joinDetails[i].text}</p>
             </div>
             <a href={mail} className="btn btn-maize mt-8 self-start">Register interest by email</a>
-            <p className="mt-5 text-white/75">OgaFarm's services and platform capabilities are being introduced in phases, and our team will follow up with the right next steps.</p>
+            <p className="mt-5 text-white/75">OgaFarm's services and platform capabilities are being introduced. Our team will follow up with the right next steps.</p>
           </div>
         </div>
       </div>

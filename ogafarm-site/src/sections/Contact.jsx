@@ -1,20 +1,21 @@
 import { useState } from 'react'
-import { Globe, Handshake, Mail, Phone, Send, ShieldCheck } from 'lucide-react'
+import { Globe, Handshake, Mail, Megaphone, Phone, Send, ShieldCheck } from 'lucide-react'
 import { Socials } from '../components/BrandIcons.jsx'
 import { SproutHeading } from '../motion.jsx'
-import { WHATSAPP, contactCategories } from '../data.js'
+import { MARKETING_EMAIL, PARTNERSHIP_EMAIL, WHATSAPP, contactCategories } from '../data.js'
 
 const channels = [
   [Mail, 'General enquiries', 'info@farmoga.com', 'mailto:info@farmoga.com'],
   [Mail, 'Customer support', 'support@farmoga.com', 'mailto:support@farmoga.com'],
-  [Handshake, 'Marketing and strategic partnerships', 'marketing@farmoga.com', 'mailto:marketing@farmoga.com'],
+  [Handshake, 'Strategic partnerships', PARTNERSHIP_EMAIL, `mailto:${PARTNERSHIP_EMAIL}`],
+  [Megaphone, 'Marketing', MARKETING_EMAIL, `mailto:${MARKETING_EMAIL}`],
   [ShieldCheck, 'Privacy and data protection', 'privacy@farmoga.com', 'mailto:privacy@farmoga.com'],
   [Phone, 'WhatsApp (text only)', '+234 810 358 9159', WHATSAPP],
   [Globe, 'Official website', 'www.farmoga.com', 'https://www.farmoga.com'],
 ]
 const mailboxFor = (category) => {
   const c = category.toLowerCase()
-  if (c.includes('partner')) return 'marketing@farmoga.com'
+  if (c.includes('partner')) return PARTNERSHIP_EMAIL
   if (c.includes('support')) return 'support@farmoga.com'
   return 'info@farmoga.com'
 }

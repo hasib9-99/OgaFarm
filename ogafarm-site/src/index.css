@@ -54,6 +54,31 @@
 .sprout-word { display: inline-block; transform: translateY(115%) rotate(4deg); transform-origin: left bottom; transition: transform 800ms var(--ease-grow); }
 .sprout.is-seen .sprout-word { transform: none; }
 
+/* Hero scene. --stage (0 to 1) is set by the chosen verb, --px (-0.5 to 0.5) by the pointer. */
+.field-scene { --px: 0; --depth: 235px; --photo: max(100vw, 860px); --horizon: 0.345; }
+.field-ground { position: absolute; inset: auto 0 0; height: var(--depth); }
+.field-photo { position: absolute; left: 50%; top: 0; width: calc(var(--photo) * 1.03); max-width: none; aspect-ratio: 3 / 2; transform: translate(calc(-50% + var(--px) * -24px), calc(var(--horizon) * -100%)); transition: transform 500ms var(--ease-grow); -webkit-mask-image: linear-gradient(transparent 6%, #000 33%); mask-image: linear-gradient(transparent 6%, #000 33%); }
+.field-light { position: absolute; inset: 0; background: linear-gradient(rgb(247 194 60 / 0.75), rgb(247 160 40 / 0.2)); mix-blend-mode: soft-light; opacity: calc(0.25 + var(--stage) * 0.75); transition: opacity 1200ms; }
+/* The sky box ends at the horizon. The sun always stays clear of the field and climbs with --stage. */
+.field-sky { position: absolute; inset: auto 0 100%; height: 640px; overflow: hidden; }
+.field-sun { --size: 120px; --climb: 24px; position: absolute; left: 50%; bottom: calc(48px + var(--stage) * var(--climb)); width: var(--size); aspect-ratio: 1; margin-left: calc(var(--size) / -2);  transform: translateX(calc(var(--px) * 30px)); transition: bottom 1600ms var(--ease-grow), transform 500ms var(--ease-grow); }
+/* Disc and glow in one gradient, four times the sun's size, so there is no visible edge. */
+.field-sun::before { content: ''; position: absolute; inset: -150%; background: radial-gradient(closest-side, #fffceb 0 9%, #ffeb9c 16%, #ffd45c 22.5%, rgb(255 212 100 / 0.62) 25%, rgb(255 216 120 / 0.34) 42%, rgb(255 220 135 / 0.12) 70%, rgb(255 224 150 / 0)); }
+/* The farm road. The van's wheels sit on its near lane. */
+.field-road { position: absolute; left: 0; top: 2px; width: 100%; height: 34px; }
+.field-van { position: absolute; left: 0; bottom: calc(100% - 28px); will-change: transform; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.van-wheel { animation: spin 900ms linear infinite; }
+@media (min-width: 1024px) { .field-scene { --depth: min(330px, 38svh); } .field-road { height: 46px; } .field-van { bottom: calc(100% - 38px); } }
+@media (min-width: 1280px) { .field-sun { --size: 140px; --climb: 80px; } }
+@media (max-width: 767px) { .field-sun { --size: 76px; --climb: 22px; left: 82%; bottom: calc(18px + var(--stage) * var(--climb)); } }
+
+/* Solutions: market map and social tiles */
+@keyframes ping { from { opacity: 0.8; r: 5px; } to { opacity: 0; r: 24px; } }
+.map-ping { animation: ping 1.8s ease-out infinite; }
+@keyframes bob { 50% { translate: 0 -8px; } }
+.social-tile { animation: bob 4.5s ease-in-out infinite; }
+
 /* Images */
 .grow-image { clip-path: inset(100% 0 0 0); transform: scale(1.12); transition: clip-path 1100ms var(--ease-grow), transform 1500ms var(--ease-grow); }
 .grow-image.is-seen { clip-path: inset(0); transform: none; }

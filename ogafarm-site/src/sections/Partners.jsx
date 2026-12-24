@@ -1,7 +1,23 @@
 import { useState } from 'react'
-import { Pause, Play } from 'lucide-react'
+import { ExternalLink, Pause, Play } from 'lucide-react'
 import { SproutHeading } from '../motion.jsx'
-import { featuredPartners, partnerCategories } from '../data.js'
+import { MARKETING_EMAIL, PARTNERSHIP_EMAIL, featuredPartners, partnerCategories } from '../data.js'
+
+function PartnerCard({ partner: p, wide }) {
+  return (
+    <article className={`group overflow-hidden rounded-3xl bg-forest-dark ${wide ? 'md:col-span-2 md:grid md:grid-cols-2' : 'flex flex-col'}`}>
+      <div className={`relative overflow-hidden ${wide ? 'min-h-60' : 'h-56'}`} style={{ background: p.logoBg }}>
+        <img src={p.logo} alt={`${p.name} logo`} loading="lazy" className="absolute inset-0 h-full w-full object-contain p-6 transition-transform duration-700 ease-grow group-hover:scale-105" />
+      </div>
+      <div className="flex flex-col justify-center p-6 lg:p-7">
+        <p className="font-semibold text-lime">{p.tag}</p>
+        <h3 className="mt-1 font-display text-2xl font-bold leading-tight tracking-tight">{p.name}</h3>
+        <p className="mt-3 leading-relaxed text-white/80">{p.desc}</p>
+        {p.url && <a href={p.url} target="_blank" rel="noreferrer" className="mt-3 inline-flex min-h-11 items-center gap-2 self-start font-semibold underline decoration-lime decoration-2 underline-offset-4">Visit {p.name} <ExternalLink className="h-4 w-4" /></a>}
+      </div>
+    </article>
+  )
+}
 
 export default function Partners() {
   const [paused, setPaused] = useState(false)
@@ -19,25 +35,20 @@ export default function Partners() {
             <h4 className="mt-8 text-lg font-bold">Become an OgaFarm Strategic Partner</h4>
             <p className="mt-2 leading-relaxed text-muted">We invite businesses, organizations and institutions to collaborate with us in building a more connected, innovative and sustainable agricultural ecosystem. Together, we can create meaningful commercial opportunities, strengthen agricultural businesses and contribute to improved livelihoods.</p>
             <div className="mt-auto pt-8">
-              <a href="mailto:marketing@farmoga.com?subject=Strategic%20Partnership%20Enquiry%20-%20OgaFarm" className="btn btn-dark">Become a Strategic Partner</a>
-              <p className="mt-4 text-muted">Partnership enquiries: <a className="font-semibold text-forest underline underline-offset-4" href="mailto:marketing@farmoga.com">marketing@farmoga.com</a></p>
+              <a href={`mailto:${PARTNERSHIP_EMAIL}?cc=${MARKETING_EMAIL}&subject=Strategic%20Partnership%20Enquiry%20-%20OgaFarm`} className="btn btn-dark">Become a Strategic Partner</a>
+              <p className="mt-4 text-muted">Partnership enquiries:{' '}
+                {[PARTNERSHIP_EMAIL, MARKETING_EMAIL].map((m) => <a key={m} className="mr-4 inline-block py-1 font-semibold text-forest underline underline-offset-4" href={`mailto:${m}`}>{m}</a>)}
+              </p>
             </div>
           </div>
 
           <div className="grid gap-3 md:grid-cols-2">
-            {featuredPartners.map((p, i) => (
-              <article key={p.name} className={`group overflow-hidden rounded-3xl bg-forest-dark ${i === 0 ? 'md:col-span-2 md:grid md:grid-cols-2' : 'flex flex-col'}`}>
-                <div className={`relative overflow-hidden bg-white ${i === 0 ? 'min-h-60' : 'h-56'}`}>
-                  <img src={p.logo} alt={`${p.name} logo`} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-grow group-hover:scale-108" />
-                </div>
-                <div className="flex flex-col justify-center p-6">
-                  <p className="font-semibold text-lime">{p.tag}</p>
-                  <h3 className="mt-1 font-display text-2xl font-bold leading-tight tracking-tight">{p.name}</h3>
-                  <p className="mt-3 leading-relaxed text-white/80">{p.desc}</p>
-                </div>
-              </article>
-            ))}
+            {featuredPartners.slice(0, 3).map((x, i) => <PartnerCard key={x.name} partner={x} wide={i === 0} />)}
           </div>
+        </div>
+
+        <div className="mt-3 grid gap-3">
+          {featuredPartners.slice(3).map((x) => <PartnerCard key={x.name} partner={x} wide />)}
         </div>
 
         <div className="mt-16 flex items-center justify-between gap-4">

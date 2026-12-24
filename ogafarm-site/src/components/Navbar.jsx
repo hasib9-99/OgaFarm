@@ -1,15 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import { Leaf, Menu, X } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { navLinks } from '../data.js'
 
-export function Logo({ dark }) {
+// Official logo, side by side for the header. The full stacked logo is in the footer.
+function Logo() {
   return (
-    <span className="flex items-center gap-2.5">
-      <span className={`flex h-10 w-10 items-center justify-center rounded-xl ${dark ? 'bg-lime text-forest-dark' : 'bg-forest-dark text-lime'}`}><Leaf className="h-5 w-5" /></span>
-      <span className="leading-tight">
-        <span className="block font-display text-xl font-bold tracking-tight">OgaFarm</span>
-        <span className="block text-xs font-medium opacity-75">Your Farm. Your Market.</span>
-      </span>
+    <span className="flex items-center gap-2">
+      <img src="/brand/emblem.png" alt="" width="360" height="314" className="h-12 w-auto sm:h-13 lg:h-11 xl:h-13" />
+      <img src="/brand/wordmark.png" alt="" width="480" height="115" className="h-7 w-auto sm:h-8 lg:h-6 xl:h-8" />
     </span>
   )
 }

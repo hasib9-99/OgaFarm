@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { SproutHeading } from '../motion.jsx'
 import { consultantAreas } from '../data.js'
 
-export default function Consultants({ joinAs }) {
+export default function Consultants({ getApp }) {
   const rail = useRef(null)
   const [edge, setEdge] = useState('start')
   const slide = (d) => rail.current.scrollBy({ left: d * Math.min(rail.current.clientWidth * 0.8, 720), behavior: 'smooth' })
@@ -44,7 +44,7 @@ export default function Consultants({ joinAs }) {
         <div>
           <h3 className="font-display text-2xl font-bold tracking-tight">For Agricultural Consultants</h3>
           <p className="mt-3 text-lg leading-relaxed text-muted">Showcase professional profiles, qualifications, expertise and services; connect with potential clients, receive enquiries, establish business relationships and expand professional visibility.</p>
-          <button type="button" onClick={() => joinAs('Consultant')} className="btn btn-dark mt-6">Join as a Consultant</button>
+          <button type="button" onClick={() => getApp('Create your consultant profile, show your services and receive enquiries in the OgaFarm app.', 'Consultant')} className="btn btn-dark mt-6">Join as a Consultant</button>
         </div>
         <div>
           <h3 className="font-display text-2xl font-bold tracking-tight">For Farmers and Agricultural Businesses</h3>

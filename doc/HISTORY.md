@@ -24,6 +24,41 @@ Then record the same change in Ray-Brain (raw note, project changelog, log).
 
 Times are when each detailed note was saved (Bangladesh time).
 
+### 2026-12-24 - Leadership and team section
+- What changed: Uche O. Boniface's title is now "Founder & Executive Director, OgaFarm". The stock photo of someone else was replaced by the OgaFarm emblem until the real portrait arrives. A "Meet the team" area is built and stays hidden until names and photos are added.
+- Why: Hasib will provide photos of the director and the team.
+- Files: `data.js`, `Leadership.jsx`
+- Checked: build passed; Chrome on phone and desktop sizes.
+- Note: `ogafarm-change-2026-12-24-leadership-team.md`
+
+### 2026-12-24 - Homepage sun and road
+- What changed: On the homepage, the sun now stays up in the sky instead of coming out of the field, and the delivery van drives on a tarred farm road instead of over the crops.
+- Why: Hasib said both looked wrong.
+- Files: `FieldScene.jsx`, `index.css`
+- Checked: build passed; Chrome at 5 widths.
+- Note: `ogafarm-change-2026-12-24-hero-sun-road.md`
+
+### 2026-12-24 - Clearer partner logos
+- What changed: Partner logos are now shown whole and larger, in the footer strip and on the partner cards. Before, they were cropped and too small to read.
+- Why: Hasib said the logos were hard to see.
+- Files: `public/partners/*-trim.webp`, `data.js`, `Partners.jsx`, `Footer.jsx`
+- Checked: build passed; Chrome at 3 widths.
+- Note: `ogafarm-change-2026-12-24-partner-logos.md`
+
+### 2026-12-24 - Official logo
+- What changed: Replaced the temporary leaf logo with the official OgaFarm logo in the header, footer, delivery van, app window and browser tab.
+- Why: Hasib supplied the logo files.
+- Files: `public/brand/`, `public/favicon.png`, `Navbar.jsx`, `Footer.jsx`, `FieldScene.jsx`, `AppDialog.jsx`, `index.html`
+- Checked: build passed; Chrome at 4 widths.
+- Note: `ogafarm-change-2026-12-24-official-logo.md`
+
+### 2026-12-24 - Client feedback
+- What changed: Applied client feedback: real maize field on the homepage (sun and van kept), new farm workers photo, interactive market map, social media picture, Luzingu partner, new partner text, Partnership@ and Marketing@ emails, Strategic Partner registrations to Partnership@, and an app download window for consultants. Subscription plans are built but hidden.
+- Why: feedback from the client, forwarded by Hasib.
+- Files: `src/data.js`, `App.jsx`, `index.css`, most of `sections/`, new `Pricing.jsx`, `MarketMap.jsx`, `SocialTiles.jsx`, `AppDialog.jsx`; `FieldScene.jsx` rewritten. Previous version: `backup/2026-12-24-before-client-feedback/`.
+- Checked: build passed; tested in Chrome at 7 widths from phone to large desktop.
+- Note: `ogafarm-change-2026-12-24-client-feedback.md`
+
 ### 2026-12-23 - Modern, animated and interactive redesign
 - What changed: Redesigned the whole page: animated maize-field hero with six clickable verbs, ecosystem map, expandable problems, solution tabs with photo wipes, consultant rail, role picker, contact form checks, new fonts and colours. Reduced motion respected.
 - Also fixed: the garbled dash in 4 places and the wrong About photo.
@@ -97,13 +132,16 @@ Times are when each detailed note was saved (Bangladesh time).
 
 ## Open items
 
+- [ ] Bijoy and Arafin to confirm the subscription plans and the 60-day trial, then set `SHOW_PRICING` to true in `src/data.js`.
+- [ ] Add the app store links to `APP_LINKS` in `src/data.js`.
+- [ ] Uche to decide on the short registration form with acknowledgement emails.
+- [ ] Confirm that Partnership@farmoga.com and Marketing@farmoga.com receive mail.
 - [ ] Review the new short copy for the hero verbs, ecosystem roles and join roles.
-- [ ] Replace the stock Executive Director photo with the approved portrait.
-- [ ] Replace the Digital Storefronts photo (it shows Figma, Netflix, Spotify and Discord logos).
+- [ ] Add Uche O. Boniface's approved portrait.
+- [ ] Add the photos and names for the team (Director of Logistics, IT engineer, Risk and Compliance).
+- [ ] AI chatbot for FAQ questions. Hasib's Muse account (muse.ai) is Meta's personal agent and showed no website chatbot option on 2026-12-24. Proposed: Meta Model API (dev.meta.ai) with a small server, or Meta Business Agent on WhatsApp. Waiting for Hasib's choice, an approved FAQ list, and a check that the API is available in the account's country.
 - [ ] Test on real phones, Safari and Firefox.
-- [ ] Add the official OgaFarm logo.
 - [ ] Confirm permission to display the SwiftPort Express logo.
-- [ ] Add real Privacy Policy, Terms, Cookie Policy and Trust and Safety pages.
+- [ ] Add the Privacy Policy, Terms, Cookie Policy and Trust and Safety pages (legal team is preparing them).
 - [ ] Connect the contact and registration forms to a real service (they only open an email draft now).
 - [ ] Confirm registration routes, consultancy details, partner branding and contact details before publishing.
-- [ ] Put the project in Git so changes can be rolled back.
