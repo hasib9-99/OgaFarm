@@ -45,12 +45,16 @@ export function SproutHeading({ as: Tag = 'h2', children, className = '' }) {
   )
 }
 
-// Image uncovered from the bottom up.
+// Image uncovered from the bottom up, once it has loaded. The OgaFarm emblem shows while it loads, or if it cannot load.
 export function GrowImage({ src, alt, className = '', imgClassName = '' }) {
   const [ref, seen] = useSeen(0.15)
+  const [loaded, setLoaded] = useState(false)
+  const [tries, setTries] = useState(0)
+  const retry = () => { if (tries < 2) setTimeout(() => setTries((n) => n + 1), 2000) }
   return (
-    <div ref={ref} className={`overflow-hidden ${className}`}>
-      <img src={src} alt={alt} loading="lazy" className={`grow-image ${seen ? 'is-seen' : ''} h-full w-full object-cover ${imgClassName}`} />
+    <div ref={ref} className={`relative overflow-hidden ${className}`}>
+      {!loaded && <img src="/brand/emblem.png" alt="" className="absolute left-1/2 top-1/2 h-28 w-auto -translate-x-1/2 -translate-y-1/2 opacity-60" />}
+      <img key={tries} src={src} alt={alt} onLoad={() => setLoaded(true)} onError={retry} className={`grow-image ${seen && loaded ? 'is-seen' : ''} absolute inset-0 h-full w-full object-cover ${imgClassName}`} />
     </div>
   )
 }

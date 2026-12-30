@@ -74,8 +74,6 @@
 @media (max-width: 767px) { .field-sun { --size: 76px; --climb: 22px; left: 82%; bottom: calc(18px + var(--stage) * var(--climb)); } }
 
 /* Solutions: market map and social tiles */
-@keyframes ping { from { opacity: 0.8; r: 5px; } to { opacity: 0; r: 24px; } }
-.map-ping { animation: ping 1.8s ease-out infinite; }
 @keyframes bob { 50% { translate: 0 -8px; } }
 .social-tile { animation: bob 4.5s ease-in-out infinite; }
 

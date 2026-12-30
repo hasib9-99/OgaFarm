@@ -6,7 +6,7 @@ const outline = [[8.5, 4.77], [7.46, 4.41], [7.08, 4.46], [6.7, 4.24], [5.9, 4.2
 const cities = [
   ['Lagos', 3.38, 6.52, 'end'], ['Ibadan', 3.95, 7.4, 'end'], ['Ilorin', 4.55, 8.5, 'end'], ['Sokoto', 5.24, 13.06], ['Kano', 8.52, 12],
   ['Kaduna', 7.44, 10.52, 'end'], ['Abuja', 7.49, 9.06], ['Jos', 8.89, 9.92], ['Maiduguri', 13.15, 11.83, 'end'], ['Makurdi', 8.53, 7.73],
-  ['Benin City', 5.62, 6.33, 'end'], ['Enugu', 7.5, 6.45], ['Port Harcourt', 7.03, 4.82],
+  ['Benin City', 5.62, 6.33, 'middle'], ['Enugu', 7.5, 6.45], ['Port Harcourt', 7.03, 4.82],
 ]
 const links = [[0, 1], [1, 2], [0, 10], [2, 6], [3, 4], [3, 5], [4, 5], [5, 6], [6, 7], [4, 8], [7, 8], [6, 9], [7, 9], [9, 11], [10, 11], [10, 12], [11, 12], [0, 6], [4, 7], [2, 5]]
 const px = (lon, lat) => [(lon - 2.2) * 46, (14.2 - lat) * 46]
@@ -30,11 +30,11 @@ export default function MarketMap() {
           const [name, lon, lat, side] = cities[i]
           const [x, y] = px(lon, lat), on = i === active
           return (
-            <g key={name} role="button" tabIndex={0} aria-pressed={on} aria-label={name} className="cursor-pointer" onClick={() => setActive(i)} onPointerEnter={() => setActive(i)} onFocus={() => setActive(i)}>
+            // No focus box: the selected city already turns red and grows, also with the keyboard.
+            <g key={name} role="button" tabIndex={0} aria-pressed={on} aria-label={name} className="cursor-pointer outline-none" onClick={() => setActive(i)} onPointerEnter={() => setActive(i)} onFocus={() => setActive(i)}>
               <circle cx={x} cy={y} r="22" fill="transparent" />
-              {on && <circle cx={x} cy={y} r="5" fill="none" stroke="#9c4326" strokeWidth="3" className="map-ping" />}
               <path transform={`translate(${x} ${y}) scale(${on ? 1.5 : near.has(i) ? 1.15 : 0.9})`} d="M0 0C-7-9-9-13-9-17a9 9 0 0 1 18 0c0 4-2 8-9 17Z" fill={on ? '#9c4326' : '#0e3a22'} stroke="#fff" strokeWidth="1.5" />
-              <text x={x + (side ? -13 : 13)} y={y + 4} textAnchor={side || 'start'} fontSize={on ? 25 : 20} fontWeight="700" fill={on ? '#7c3119' : '#0e3a22'} stroke="#eef5e8" strokeWidth="4" paintOrder="stroke">{name}</text>
+              <text x={x + (side === 'middle' ? 0 : side ? -13 : 13)} y={y + (side === 'middle' ? 22 : 4)} pointerEvents="none" textAnchor={side || 'start'} fontSize={on ? 25 : 20} fontWeight="700" fill={on ? '#7c3119' : '#0e3a22'} stroke="#eef5e8" strokeWidth="4" paintOrder="stroke">{name}</text>
             </g>
           )
         })}

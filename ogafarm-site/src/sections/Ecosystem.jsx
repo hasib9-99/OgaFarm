@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { Leaf } from 'lucide-react'
 import { SproutHeading } from '../motion.jsx'
 import { roles, roleLinks } from '../data.js'
 
@@ -62,7 +61,7 @@ export default function Ecosystem() {
                 className={on ? 'flow-line' : ''} stroke={on ? '#f7c23c' : '#2c6b45'} strokeWidth={on ? 2.5 : 1} />
             })}
           </svg>
-          <span className="absolute left-1/2 top-1/2 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-lime text-forest-dark"><Leaf className="h-10 w-10" /></span>
+          <span className="absolute left-1/2 top-1/2 flex h-36 w-36 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full bg-white"><img src="/brand/emblem.png" alt="OgaFarm" className="h-18 w-auto" /><img src="/brand/wordmark.png" alt="" className="mt-1 h-6 w-auto" /></span>
           {roles.map((r, i) => node(r, { className: 'absolute -translate-x-1/2 -translate-y-1/2', style: { left: `${spots[i].x}%`, top: `${spots[i].y}%` } }))}
         </div>
       </div>

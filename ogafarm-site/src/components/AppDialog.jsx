@@ -1,9 +1,7 @@
 // "Get the OgaFarm app" window. Set the store links in APP_LINKS in data.js.
 import { useEffect, useRef } from 'react'
 import { X } from 'lucide-react'
-import { APP_LINKS } from '../data.js'
-
-const stores = [['Get it on Google Play', APP_LINKS.android], ['Download on the App Store', APP_LINKS.ios]].filter(([, url]) => url)
+import { stores } from '../data.js'
 
 export default function AppDialog({ reason, onClose, onEmail }) {
   const ref = useRef(null)

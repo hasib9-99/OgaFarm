@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Globe, Handshake, Mail, Megaphone, Phone, Send, ShieldCheck } from 'lucide-react'
 import { Socials } from '../components/BrandIcons.jsx'
 import { SproutHeading } from '../motion.jsx'
+import { openEmail } from '../gmail.js'
 import { MARKETING_EMAIL, PARTNERSHIP_EMAIL, WHATSAPP, contactCategories } from '../data.js'
 
 const channels = [
@@ -19,9 +20,12 @@ const mailboxFor = (category) => {
   if (c.includes('support')) return 'support@farmoga.com'
   return 'info@farmoga.com'
 }
+// Fields listed here are mandatory. Keep them in page order: the first one with a problem gets the focus.
 const checks = {
   fullName: (v) => (v.trim() ? '' : 'Enter your full name.'),
   email: (v) => (/^\S+@\S+\.\S+$/.test(v) ? '' : 'Enter an email address like you@example.com.'),
+  phone: (v) => (/^\+?[\d\s().-]+$/.test(v.trim()) && /^\d{7,15}$/.test(v.replace(/\D/g, '')) ? '' : 'Enter a phone number with its country code, like +234 801 234 5678.'),
+  country: (v) => (v.trim() ? '' : 'Enter your country.'),
   message: (v) => (v.trim() ? '' : 'Write a short message.'),
   privacy: (v) => (v ? '' : 'Tick this box to continue.'),
 }
@@ -30,8 +34,8 @@ function Field({ label, name, form, errors, bind, as: Tag = 'input', ...rest }) 
   const error = errors[name]
   return (
     <div>
-      <label htmlFor={name} className="mb-1.5 block font-semibold">{label}{!checks[name] && <span className="font-normal text-muted"> (optional)</span>}</label>
-      <Tag id={name} name={name} value={form[name]} {...bind} aria-invalid={error ? 'true' : undefined} aria-describedby={error ? `${name}-error` : undefined} className="field-input" {...rest} />
+      <label htmlFor={name} className="mb-1.5 block font-semibold">{label}{checks[name] ? <span aria-hidden="true" className="text-clay"> *</span> : <span className="font-normal text-muted"> (optional)</span>}</label>
+      <Tag id={name} name={name} value={form[name]} {...bind} required={Boolean(checks[name])} aria-invalid={error ? 'true' : undefined} aria-describedby={error ? `${name}-error` : undefined} className="field-input" {...rest} />
       {error && <p id={`${name}-error`} className="mt-1.5 font-medium text-clay">{error}</p>}
     </div>
   )
@@ -61,7 +65,7 @@ export default function Contact() {
     if (first) { setSentTo(null); document.getElementById(first).focus(); return }
     const subject = encodeURIComponent(`OgaFarm Enquiry: ${form.category} - ${form.fullName}`)
     const body = encodeURIComponent(`Full name: ${form.fullName}\nEmail: ${form.email}\nPhone: ${form.phone}\nCountry: ${form.country}\nState/Province: ${form.state}\nEnquiry category: ${form.category}\n\nMessage:\n${form.message}\n\nPrivacy notice acknowledged: Yes`)
-    window.location.href = `mailto:${mailbox}?subject=${subject}&body=${body}`
+    openEmail(`mailto:${mailbox}?subject=${subject}&body=${body}`)
     setSentTo(mailbox)
   }
 
@@ -88,6 +92,7 @@ export default function Contact() {
         <div>
           <div className="rounded-3xl bg-white p-6 sm:p-9">
             <h3 className="font-display text-3xl font-bold tracking-tight">Send us a message</h3>
+            <p className="mt-2 text-muted">Fields marked <span className="font-semibold text-clay">*</span> are mandatory.</p>
             <form onSubmit={onSubmit} noValidate className="mt-6 space-y-5">
               <div className="grid gap-5 sm:grid-cols-2">
                 <Field label="Full name" name="fullName" autoComplete="name" {...props} />
@@ -112,9 +117,9 @@ export default function Contact() {
               </div>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
                 <button type="submit" className="btn btn-dark">Submit Enquiry <Send className="h-4 w-4" /></button>
-                <p className="text-muted">Opens an email to <span key={mailbox} className="swap inline-block font-semibold text-ink">{mailbox}</span></p>
+                <p className="text-muted">Goes to <span key={mailbox} className="swap inline-block font-semibold text-ink">{mailbox}</span></p>
               </div>
-              <div role="status">{sentTo && <p className="swap rounded-xl bg-lime/40 px-4 py-3">Your email draft has been opened for {sentTo}. Send it from your email app to reach us. If it didn't open, please email us directly.</p>}</div>
+              <div role="status">{sentTo && <p className="swap rounded-xl bg-lime/40 px-4 py-3">Your message to {sentTo} is ready in Gmail. Press Send there to reach us. If Gmail didn't open, please write to us directly.</p>}</div>
             </form>
           </div>
           <div className="mt-3 rounded-3xl bg-forest-dark p-6 text-white sm:px-9">

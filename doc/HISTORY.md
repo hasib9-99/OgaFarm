@@ -24,6 +24,89 @@ Then record the same change in Ray-Brain (raw note, project changelog, log).
 
 Times are when each detailed note was saved (Bangladesh time).
 
+### 2026-12-30 - Email opens Gmail directly
+- What changed: Email buttons, email links and the contact form now open Gmail directly in a new tab with the message filled in. The window with several choices was removed. Phones open their own email app.
+- Why: Hasib wants only Gmail and no popup.
+- Files: `gmail.js`, `App.jsx`, `Contact.jsx`, `faq.js`; `EmailDialog.jsx` removed
+- Checked: build passed; Chrome on phone and desktop sizes.
+- Note: `ogafarm-change-2026-12-30-gmail-direct.md`
+
+### 2026-12-30 - Email window
+- What changed: Email buttons now open a window with a choice of Gmail, Outlook, Yahoo Mail, the email app, WhatsApp or copy. Before, they did nothing on a computer without an email app. This covers every email link and the contact form.
+- Why: Hasib clicked "Register interest by email" and nothing happened.
+- Files: `EmailDialog.jsx`, `App.jsx`, `Contact.jsx`, `faq.js`
+- Checked: build passed; Chrome on phone and desktop sizes.
+- Note: `ogafarm-change-2026-12-30-email-window.md`
+
+### 2026-12-30 - Ready for the app store links
+- What changed: People register by email while the app is not ready, and the Join card now says the app is coming soon. When a Google Play or App Store link is added to `APP_LINKS`, the store buttons appear by themselves and email becomes the second choice.
+- Why: the app is not ready yet; Hasib will add the links later.
+- Files: `data.js`, `Join.jsx`, `AppDialog.jsx`, `faq.js`
+- Checked: build passed; Chrome with and without sample links.
+- Note: `ogafarm-change-2026-12-30-store-links.md`
+
+### 2026-12-30 - Market map click
+- What changed: Removed the box and the moving circle that appeared when a city on the market map was clicked. The selected city still turns red and shows its connections. Also moved the Benin City label below its pin, because it covered Lagos and made Lagos select the wrong city.
+- Why: Hasib does not want this effect.
+- Files: `MarketMap.jsx`, `index.css`
+- Checked: build passed; Chrome on phone and desktop sizes.
+- Note: `ogafarm-change-2026-12-30-map-click.md`
+
+### 2026-12-30 - About photo fix
+- What changed: Fixed the About photo, which could appear as an empty yellow block. It now starts loading earlier, retries twice, and shows the OgaFarm emblem until it is ready. The yellow tint was removed and the photo is cropped closer to the people and wheat.
+- Why: Hasib reported the empty yellow block.
+- Files: `motion.jsx`, `About.jsx`, `FloatingButtons.jsx`
+- Checked: build passed; Chrome at 3 widths and with the photo blocked.
+- Note: `ogafarm-change-2026-12-30-about-photo.md`
+
+### 2026-12-30 - Muse connection for the chatbot
+- What changed: Prepared the "Ask OgaFarm" chat to use Meta's Muse through the official Meta Model API and a small server. It switches on when the client's API key is added. Until then, or if Muse fails, the built-in FAQ answers are used.
+- Why: the client needs Muse.
+- Files: `server/`, `vite.config.js`, `.env.example`, `package.json`, `faq.js`, `Assistant.jsx`, `doc/MUSE-SETUP.md`
+- Checked: with a stand-in for Meta's server; not yet with the real Muse.
+- Note: `ogafarm-change-2026-12-30-muse-connection.md`
+
+### 2026-12-30 - FAQ assistant
+- What changed: Added an "Ask OgaFarm" chat button and window beside the WhatsApp button. It answers 22 draft FAQs, offers a button for the next step (open a section, choose a role, WhatsApp or email), and sends unknown questions to the team.
+- Why: Hasib asked for a chatbot that answers FAQ questions.
+- Files: `faq.js`, `Assistant.jsx`, `FloatingButtons.jsx`, `App.jsx`, `Footer.jsx`, `doc/OGAFARM-FAQ-DRAFT.md`
+- Checked: 49 test questions; build passed; Chrome at 3 widths.
+- Note: `ogafarm-change-2026-12-30-faq-assistant.md`
+
+### 2026-12-30 - Mandatory contact fields
+- What changed: On the contact form, phone number and country are now mandatory, together with full name. Mandatory fields are marked with a star.
+- Why: Hasib asked for it.
+- Files: `Contact.jsx`
+- Checked: build passed; form checks tested in Chrome on phone and desktop sizes.
+- Note: `ogafarm-change-2026-12-30-contact-mandatory.md`
+
+### 2026-12-30 - Logo in the connection map
+- What changed: The centre of the "See who you can connect with" map now shows the official OgaFarm logo. It still had the old temporary leaf.
+- Files: `Ecosystem.jsx`
+- Checked: build passed; Chrome at 1280 and 1440 px.
+- Note: `ogafarm-change-2026-12-30-map-logo.md`
+
+### 2026-12-30 - Full team posters on the page
+- What changed: The leadership section now shows the complete posters of Uche, Vanessa, Mahelia and Tosin directly on the page instead of cropped portraits. Selecting a poster enlarges it.
+- Why: Hasib asked for the full images.
+- Files: `Leadership.jsx`, `data.js`, `public/team/`
+- Checked: build passed; Chrome at 3 widths.
+- Note: `ogafarm-change-2026-12-30-full-posters.md`
+
+### 2026-12-30 - Team photos and posters
+- What changed: Added the portrait of Uche O. Boniface and a "Meet the team" area with Vanessa Acha (Director of Logistics), Mahelia Cruz (IT Engineer) and Tosin Oyelade (Governance and Risk Consultant). Each person has a button that opens their full poster.
+- Why: Hasib supplied the posters.
+- Files: `public/team/`, `data.js`, `Leadership.jsx`
+- Checked: build passed; Chrome at 3 widths.
+- Note: `ogafarm-change-2026-12-30-team-photos.md`
+
+### 2026-12-30 - Partner names and links
+- What changed: Corrected the spelling to "De-Young Comprehensive College" and "Swiftport Express", and added a "Visit" link to the De-Young, Swiftport Express and Noli Kitchen cards.
+- Why: correction from Hasib.
+- Files: `data.js`
+- Checked: links opened; build passed; Chrome on phone and desktop sizes.
+- Note: `ogafarm-change-2026-12-30-partner-links.md`
+
 ### 2026-12-24 - Leadership and team section
 - What changed: Uche O. Boniface's title is now "Founder & Executive Director, OgaFarm". The stock photo of someone else was replaced by the OgaFarm emblem until the real portrait arrives. A "Meet the team" area is built and stays hidden until names and photos are added.
 - Why: Hasib will provide photos of the director and the team.
@@ -137,9 +220,8 @@ Times are when each detailed note was saved (Bangladesh time).
 - [ ] Uche to decide on the short registration form with acknowledgement emails.
 - [ ] Confirm that Partnership@farmoga.com and Marketing@farmoga.com receive mail.
 - [ ] Review the new short copy for the hero verbs, ecosystem roles and join roles.
-- [ ] Add Uche O. Boniface's approved portrait.
-- [ ] Add the photos and names for the team (Director of Logistics, IT engineer, Risk and Compliance).
-- [ ] AI chatbot for FAQ questions. Hasib's Muse account (muse.ai) is Meta's personal agent and showed no website chatbot option on 2026-12-24. Proposed: Meta Model API (dev.meta.ai) with a small server, or Meta Business Agent on WhatsApp. Waiting for Hasib's choice, an approved FAQ list, and a check that the API is available in the account's country.
+- [ ] Muse chatbot: code is ready. Still needed: the client's API key (`doc/MUSE-SETUP.md`), a test with the real Muse, Uche's approval of `doc/OGAFARM-FAQ-DRAFT.md`, a published privacy policy that covers the chat, and Node.js hosting.
+- [ ] Save the Unsplash photos in the project so they do not depend on another website (Hasib was asked on 2026-12-30).
 - [ ] Test on real phones, Safari and Firefox.
 - [ ] Confirm permission to display the SwiftPort Express logo.
 - [ ] Add the Privacy Policy, Terms, Cookie Policy and Trust and Safety pages (legal team is preparing them).

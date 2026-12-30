@@ -41,7 +41,7 @@ export default function About() {
           </div>
         </div>
         <figure className="flex flex-col">
-          <GrowImage src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1600&q=80" alt="Two people shaking hands in a wheat field" className="min-h-[380px] flex-1 rounded-t-[10rem] bg-maize" imgClassName="mix-blend-multiply" />
+          <GrowImage src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&crop=focalpoint&fp-x=0.47&fp-y=0.7&fp-z=1.5&w=1100&h=1500&q=80" alt="Two people shaking hands in a wheat field" className="min-h-[380px] flex-1 rounded-t-[10rem] md:min-h-[640px] lg:min-h-[380px] bg-[#d5e8c0]" imgClassName="object-top mix-blend-multiply" />
           <figcaption className="bg-forest px-7 py-6 text-xl font-semibold leading-snug text-white">Our purpose: create opportunities, strengthen relationships, and empower communities.</figcaption>
         </figure>
       </div>

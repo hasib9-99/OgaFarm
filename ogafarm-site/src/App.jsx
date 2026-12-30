@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
 import FloatingButtons from './components/FloatingButtons.jsx'
@@ -16,6 +16,7 @@ import Pricing from './sections/Pricing.jsx'
 import Join from './sections/Join.jsx'
 import Contact from './sections/Contact.jsx'
 import { scrollToId } from './motion.jsx'
+import { openEmail } from './gmail.js'
 import { SHOW_PRICING } from './data.js'
 
 const showPricing = SHOW_PRICING || new URLSearchParams(window.location.search).get('preview') === 'pricing'
@@ -27,6 +28,14 @@ export default function App() {
   const openSolution = (i) => { setSolution(i); scrollToId('solutions') }
   const [app, setApp] = useState(null) // { reason, role } while the app window is open
   const getApp = (reason, r = 'Farmer') => setApp({ reason, role: r })
+  useEffect(() => { // every mailto: link opens Gmail
+    const on = (e) => {
+      const link = e.target.closest?.('a[href^="mailto:"]')
+      if (link && !e.defaultPrevented) { e.preventDefault(); openEmail(link.href) }
+    }
+    document.addEventListener('click', on)
+    return () => document.removeEventListener('click', on)
+  }, [])
   const joinAs = (r) => { setRole(r); scrollToId('join') }
 
   return (
@@ -47,7 +56,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer joinAs={joinAs} />
-      <FloatingButtons />
+      <FloatingButtons joinAs={joinAs} openSolution={openSolution} />
       <AppDialog reason={app?.reason} onClose={() => setApp(null)} onEmail={() => joinAs(app.role)} />
     </>
   )

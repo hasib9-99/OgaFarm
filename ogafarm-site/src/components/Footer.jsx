@@ -43,7 +43,7 @@ export default function Footer({ joinAs }) {
         <div className="mt-14 border-t border-white/15 pt-8 text-sm text-white/70">
           <p className="max-w-4xl leading-relaxed">OgaFarm's services and platform capabilities are being introduced in phases as part of our ongoing commitment to building a comprehensive agricultural ecosystem. Services, professional engagements and partner benefits are subject to applicable terms, eligibility and availability.</p>
           {/* Policy names are plain text until the real pages exist. */}
-          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 pr-32">
+          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 pr-52">
             <span>Privacy Policy</span><span>Terms and Conditions</span><span>Cookie Policy</span><span>Trust and Safety</span>
             <span>&copy; OgaFarm. All rights reserved.</span>
           </div>

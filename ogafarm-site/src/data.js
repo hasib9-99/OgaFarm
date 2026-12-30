@@ -238,28 +238,44 @@ export const joinDetails = [
 
 // Logos are trimmed to the artwork and shown whole. logoBg is the background colour of the logo, so it fills the card.
 export const featuredPartners = [
-  { name: 'SwiftPort Express', logo: '/partners/swiftport-express-trim.webp', logoBg: '#1c0702', tag: 'Logistics partner', desc: 'Strategic logistics partner supporting farmers with discounted rates, access to domestic and international logistics, cargo transportation and shipping services for agricultural products and other eligible goods.' },
-  { name: 'De-young Comprehensive College', logo: '/partners/deyoung-comprehensive-college-trim.webp', logoBg: '#000', tag: 'Education partner', desc: "Offering discounts to eligible farmers' children as a partnership with OgaFarm, supporting the families behind our food system." },
-  { name: 'Noli Kitchen', logo: '/partners/noli-kitchen-trim.webp', logoBg: '#000', tag: 'Food partner', desc: 'A proud partner of OgaFarm, supporting the connection between quality agricultural produce and food businesses.' },
+  { name: 'Swiftport Express', url: 'https://swiftsport-express.com/', logo: '/partners/swiftport-express-trim.webp', logoBg: '#1c0702', tag: 'Logistics partner', desc: 'Strategic logistics partner supporting farmers with discounted rates, access to domestic and international logistics, cargo transportation and shipping services for agricultural products and other eligible goods.' },
+  { name: 'De-Young Comprehensive College', url: 'https://deyoungschools.com/', logo: '/partners/deyoung-comprehensive-college-trim.webp', logoBg: '#000', tag: 'Education partner', desc: "Offering discounts to eligible farmers' children as a partnership with OgaFarm, supporting the families behind our food system." },
+  { name: 'Noli Kitchen', url: 'https://www.instagram.com/nolikitchen2', logo: '/partners/noli-kitchen-trim.webp', logoBg: '#000', tag: 'Food partner', desc: 'A proud partner of OgaFarm, supporting the connection between quality agricultural produce and food businesses.' },
   { name: 'Luzingu', logo: '/partners/luzingu-trim.webp', logoBg: '#fbf7ee', tag: 'AI e-commerce partner', url: 'https://www.luzingu.app/', desc: 'Through OgaFarm’s proposed partnership with Luzingu, farmers and farm suppliers can access AI-powered tools to create online stores, build their brands, promote products and reach new customers. Eligible paid OgaFarm members could also enjoy exclusive discounts on Luzingu’s services.' },
 ]
 
-// Leadership photos: save them in public/team/ and put the path here, for example '/team/uche.jpg'.
-// While the director's photo is empty, the OgaFarm emblem is shown instead.
-export const DIRECTOR_PHOTO = ''
-// A team member appears on the page once both name and photo are filled in. Add one line per person.
-// Preview the empty cards at http://localhost:5173/?preview=team
+// Leadership. Full posters are in public/team/. The wording below comes from the posters: it is shown on phones, where
+// poster text is too small to read, and used as the picture description everywhere.
+export const director = { name: 'Uche O. Boniface', poster: '/team/uche-boniface-poster.webp' }
 export const team = [
-  { role: 'Director of Logistics', name: '', photo: '' },
-  { role: 'IT Engineer', name: '', photo: '' },
-  { role: 'Risk and Compliance', name: '', photo: '' },
+  {
+    name: 'Vanessa Acha', role: 'Director of Logistics', detail: 'OgaFarm Strategic Partner, Swiftport Express', poster: '/team/vanessa-acha-poster.webp',
+    bio: 'Vanessa Acha brings logistics and operational expertise to OgaFarm, with a focus on delivery coordination, transportation planning and the efficient movement of goods across local and international markets.',
+    listTitle: 'Her logistics focus',
+    list: ['Logistics planning and dispatch coordination', 'Careful cargo handling and safe delivery', 'Local and international transportation', 'Strengthening agricultural supply chains through our partnership'],
+  },
+  {
+    name: 'Mahelia Cruz', role: 'IT Engineer', poster: '/team/mahelia-cruz-poster.webp',
+    bio: 'Mahelia brings technology and creative design to the OgaFarm team. Through Luzingu, she helps farmers and farm suppliers build a recognisable, professional business identity.',
+    listTitle: 'Her design services for farmers',
+    list: ['Customised clothing for your farm and team', 'Branded product packaging and labels', 'Promotional merchandise for your business', 'AI-assisted designs for your business identity'],
+  },
+  {
+    name: 'Tosin Oyelade', role: 'Governance and Risk Consultant', detail: 'Security Compliance & AI Governance Specialist', poster: '/team/tosin-oyelade-poster.webp',
+    bio: 'Every sale starts with trust. Tosin helps OgaFarm put the right controls in place, so farmers, suppliers and buyers can trade with confidence.',
+    listTitle: 'My mandate for OgaFarm',
+    list: ['Sets clear governance that earns member trust', 'Spots platform, partner and supply chain risks early', 'Strengthens protection of farmer and buyer data', "Guides responsible use of OgaFarm's AI tools"],
+  },
 ]
 
 export const PARTNERSHIP_EMAIL = 'Partnership@farmoga.com'
 export const MARKETING_EMAIL = 'Marketing@farmoga.com'
 
-// Paste the store links here when the app is published. While both are empty, the app window offers "Register my interest".
+// Paste the store links here when the app is published, for example android: 'https://play.google.com/store/apps/details?id=...'
+// One link is enough. The store buttons then appear in the Join section and the app window, and the chatbot says the app
+// is available. While both are empty, people register by email.
 export const APP_LINKS = { android: '', ios: '' }
+export const stores = [['Get it on Google Play', APP_LINKS.android], ['Download on the App Store', APP_LINKS.ios]].filter(([, url]) => url)
 
 // Subscription plans stay hidden until the details are confirmed. Set to true to publish them.
 // Preview them any time at http://localhost:5173/?preview=pricing
